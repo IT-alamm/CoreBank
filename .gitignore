@@ -1,0 +1,16 @@
+# Ignore Frontend
+frontend/
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore Maven build
+Backend/target/
+target/
+
+# Logs
+*.log
+
+# IntelliJ
+.idea/
+*.iml

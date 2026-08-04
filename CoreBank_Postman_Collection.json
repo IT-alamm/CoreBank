@@ -1,0 +1,503 @@
+{
+	"info": {
+		"_postman_id": "c7a84512-421b-4f9e-a890-410a7b512999",
+		"name": "CoreBank Enterprise Banking API Collection",
+		"description": "Complete Postman collection for testing CoreBank Enterprise Banking Application endpoints (Auth, Customer, Account, Fund Transfer, Transactions, Cards, Loans, Beneficiary, Notifications, Admin Dashboard).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Register Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@email.com\",\n  \"mobile\": \"9876543210\",\n  \"password\": \"User@123\",\n  \"role\": \"CUSTOMER\",\n  \"aadhaar\": \"123456789012\",\n  \"pan\": \"ABCDE1234F\",\n  \"dob\": \"1990-05-15\",\n  \"address\": \"123 Wall Street\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john.doe@email.com\",\n  \"password\": \"User@123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Admin Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@corebank.com\",\n  \"password\": \"Admin@123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"YOUR_REFRESH_TOKEN_HERE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/refresh",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "refresh"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Customer Management",
+			"item": [
+				{
+					"name": "Get Customer Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/customers/profile",
+							"host": ["{{baseUrl}}"],
+							"path": ["customers", "profile"]
+						}
+					}
+				},
+				{
+					"name": "Get All Customers (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/customers",
+							"host": ["{{baseUrl}}"],
+							"path": ["customers"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Account Management",
+			"item": [
+				{
+					"name": "Create Savings Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountType\": \"SAVINGS\",\n  \"initialDeposit\": 5000.00,\n  \"currency\": \"USD\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/open",
+							"host": ["{{baseUrl}}"],
+							"path": ["accounts"]
+						}
+					}
+				},
+				{
+					"name": "Get My Accounts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/accounts/my",
+							"host": ["{{baseUrl}}"],
+							"path": ["accounts", "my"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Fund Transfer",
+			"item": [
+				{
+					"name": "Transfer Funds",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromAccount\": \"10001\",\n  \"toAccount\": \"20001\",\n  \"amount\": 5000.00,\n  \"remarks\": \"Rent payment\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/fund-transfers/execute",
+							"host": ["{{baseUrl}}"],
+							"path": ["transfer"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Transaction History",
+			"item": [
+				{
+					"name": "Get All Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/transactions?page=0&size=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["transactions"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Account Transactions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/transactions/account/10001",
+							"host": ["{{baseUrl}}"],
+							"path": ["transactions", "account", "10001"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Card Management",
+			"item": [
+				{
+					"name": "Apply Debit Card",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountNumber\": \"10001\",\n  \"cardType\": \"DEBIT\",\n  \"dailyLimit\": 25000.00\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cards/apply",
+							"host": ["{{baseUrl}}"],
+							"path": ["cards", "apply"]
+						}
+					}
+				},
+				{
+					"name": "Get My Cards",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/cards/my",
+							"host": ["{{baseUrl}}"],
+							"path": ["cards", "my"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Loan Module",
+			"item": [
+				{
+					"name": "Apply Personal Loan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"loanType\": \"PERSONAL\",\n  \"amount\": 50000.00,\n  \"duration\": 24\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/loans/apply",
+							"host": ["{{baseUrl}}"],
+							"path": ["loans", "apply"]
+						}
+					}
+				},
+				{
+					"name": "Calculate EMI",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/loans/calculate-emi?amount=50000&interestRate=8.5&durationMonths=24",
+							"host": ["{{baseUrl}}"],
+							"path": ["loans", "calculate-emi"],
+							"query": [
+								{
+									"key": "amount",
+									"value": "50000"
+								},
+								{
+									"key": "interestRate",
+									"value": "8.5"
+								},
+								{
+									"key": "durationMonths",
+									"value": "24"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Beneficiary",
+			"item": [
+				{
+					"name": "Add Beneficiary",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"beneficiaryAccount\": \"20001\",\n  \"bankName\": \"CoreBank\",\n  \"ifsc\": \"CBIN0001234\",\n  \"nickname\": \"Jane Smith\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/beneficiaries/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["beneficiaries"]
+						}
+					}
+				},
+				{
+					"name": "Get My Beneficiaries",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/beneficiaries/my",
+							"host": ["{{baseUrl}}"],
+							"path": ["beneficiaries"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "9. Notifications",
+			"item": [
+				{
+					"name": "Get My Notifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/notifications/my",
+							"host": ["{{baseUrl}}"],
+							"path": ["notifications"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "10. Admin Dashboard",
+			"item": [
+				{
+					"name": "Get Dashboard Overview Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/dashboard",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "dashboard"]
+						}
+					}
+				},
+				{
+					"name": "Get Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/audit-logs",
+							"host": ["{{baseUrl}}"],
+							"path": ["admin", "audit-logs"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
