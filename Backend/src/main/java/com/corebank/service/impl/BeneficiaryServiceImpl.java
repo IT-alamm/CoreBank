@@ -11,6 +11,7 @@ import com.corebank.mapper.BankMapper;
 import com.corebank.repository.BeneficiaryRepository;
 import com.corebank.repository.CustomerRepository;
 import com.corebank.service.BeneficiaryService;
+import com.corebank.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +25,7 @@ public class BeneficiaryServiceImpl implements BeneficiaryService {
     private final BeneficiaryRepository beneficiaryRepository;
     private final CustomerRepository customerRepository;
     private final BankMapper bankMapper;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional
@@ -40,6 +42,12 @@ public class BeneficiaryServiceImpl implements BeneficiaryService {
                 .build();
 
         Beneficiary saved = beneficiaryRepository.save(beneficiary);
+        notificationService.createNotification(
+                customer,
+                "Beneficiary Added",
+                (saved.getNickname() != null ? saved.getNickname() + " (" + saved.getBeneficiaryAccount() + ")" : saved.getBeneficiaryAccount())
+                        + " from " + saved.getBankName() + " is now registered. You can transfer to this payee."
+        );
         return bankMapper.toBeneficiaryDto(saved);
     }
 

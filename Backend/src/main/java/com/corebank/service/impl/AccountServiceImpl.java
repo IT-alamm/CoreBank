@@ -14,6 +14,7 @@ import com.corebank.mapper.BankMapper;
 import com.corebank.repository.AccountRepository;
 import com.corebank.repository.CustomerRepository;
 import com.corebank.service.AccountService;
+import com.corebank.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -30,6 +31,7 @@ public class AccountServiceImpl implements AccountService {
     private final AccountRepository accountRepository;
     private final CustomerRepository customerRepository;
     private final BankMapper bankMapper;
+    private final NotificationService notificationService;
 
     @Value("${banking.app.minimum-balance:1000.00}")
     private BigDecimal minimumBalance;
@@ -70,6 +72,12 @@ public class AccountServiceImpl implements AccountService {
                 .build();
 
         Account saved = accountRepository.save(account);
+        notificationService.createNotification(
+                customer,
+                "Account Opened",
+                "Your " + saved.getAccountType() + " account " + saved.getAccountNumber()
+                        + " is ACTIVE with balance ₹" + saved.getBalance() + "."
+        );
         return bankMapper.toAccountDto(saved);
     }
 

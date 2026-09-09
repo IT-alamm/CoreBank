@@ -55,6 +55,12 @@ public class LoanServiceImpl implements LoanService {
                 .build();
 
         Loan saved = loanRepository.save(loan);
+        notificationService.createNotification(
+                customer,
+                "Loan Application Received",
+                "Your " + saved.getLoanType() + " loan application for ₹" + saved.getAmount()
+                        + " (EMI ₹" + saved.getEmi() + " × " + saved.getDuration() + " months) is PENDING review."
+        );
         return bankMapper.toLoanDto(saved);
     }
 
@@ -95,7 +101,7 @@ public class LoanServiceImpl implements LoanService {
             notificationService.createNotification(
                     loan.getCustomer(),
                     "Loan Approved!",
-                    "Your " + loan.getLoanType() + " loan of $" + loan.getAmount() + " has been approved by " + adminEmail
+                    "Your " + loan.getLoanType() + " loan of ₹" + loan.getAmount() + " has been approved by " + adminEmail
             );
         }
 
@@ -116,7 +122,7 @@ public class LoanServiceImpl implements LoanService {
             notificationService.createNotification(
                     loan.getCustomer(),
                     "Loan Application Update",
-                    "Your " + loan.getLoanType() + " loan application for $" + loan.getAmount() + " was rejected."
+                    "Your " + loan.getLoanType() + " loan application for ₹" + loan.getAmount() + " was rejected."
             );
         }
 
@@ -156,7 +162,7 @@ public class LoanServiceImpl implements LoanService {
             notificationService.createNotification(
                     loan.getCustomer(),
                     "Loan EMI Payment Received",
-                    "EMI payment of $" + request.getAmount() + " successfully processed for Loan ID " + loan.getLoanId()
+                    "EMI payment of ₹" + request.getAmount() + " successfully processed for Loan ID " + loan.getLoanId()
             );
         }
 

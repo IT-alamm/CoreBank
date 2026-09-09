@@ -17,6 +17,7 @@ import com.corebank.repository.CustomerRepository;
 import com.corebank.repository.UserRepository;
 import com.corebank.security.JwtService;
 import com.corebank.service.AuthService;
+import com.corebank.service.NotificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -40,6 +41,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
     private final UserDetailsService userDetailsService;
     private final AuditService auditService;
+    private final NotificationService notificationService;
 
     @Override
     @Transactional
@@ -79,6 +81,11 @@ public class AuthServiceImpl implements AuthService {
 
             Customer savedCustomer = customerRepository.save(customer);
             customerId = savedCustomer.getCustomerId();
+            notificationService.createNotification(
+                    savedCustomer,
+                    "Welcome to CoreBank",
+                    "Hi " + savedUser.getName() + "! Your NetBanking ID is active. Open an account from the Accounts page to get started."
+            );
         }
 
         UserDetails userDetails = userDetailsService.loadUserByUsername(savedUser.getEmail());

@@ -1,5 +1,7 @@
-# Ignore Frontend
-frontend/
+# Frontend build output (keep source tracked)
+frontend/dist/
+frontend/node_modules/
+frontend/.npm-cache/
 
 # Ignore VS Code settings
 .vscode/
@@ -7,6 +9,12 @@ frontend/
 # Ignore Maven build
 Backend/target/
 target/
+
+# Secrets — never commit passwords/keys
+.env
+*.env
+Backend/local-secrets.properties
+*-secrets.properties
 
 # Logs
 *.log

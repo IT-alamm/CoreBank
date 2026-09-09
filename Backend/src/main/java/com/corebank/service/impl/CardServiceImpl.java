@@ -61,6 +61,14 @@ public class CardServiceImpl implements CardService {
                 .build();
 
         Card saved = cardRepository.save(card);
+        if (account.getCustomer() != null) {
+            notificationService.createNotification(
+                    account.getCustomer(),
+                    "Card Application Received",
+                    "Your " + saved.getCardType() + " card application for account " + account.getAccountNumber()
+                            + " is PENDING approval."
+            );
+        }
         return bankMapper.toCardDto(saved);
     }
 
